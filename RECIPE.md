@@ -9,7 +9,7 @@ labels. The structure stays the same as `main`, and the popups match too.
 ![Neon Noir](preview.png)
 
 This file is the brief: enough to build Neon Noir from an empty folder. The
-files next to it are one build of it, made on Herdr app 0.1.13. If they don't
+files next to it are one build of it, made on Herdr app 0.1.18. If they don't
 work on your Herdr, build it again from here.
 
 ## What you see
@@ -67,6 +67,8 @@ and ANSI colours `#1a1d27 #ff2a55 #00ff9f #ffd166 #3aa8ff #ff2a9d #00f0ff
 - `cmd-p` opens search, `cmd-shift-p` the palette, and `cmd-,` Settings.
 - `f2` and `shift-f2` rename the tab and space. Double-clicking a tab also
   renames it. Leaving the name empty goes back to the automatic name.
+- `RENAME` at the top of the pane menu names a pane, and its header shows the
+  name.
 - `cmd-w` and the tab's `×` close the tab at once, unless it is the last one.
   Closing a last tab or a space asks first, with `// CLOSE SPACE?`.
 - Peek from the agents list opens a draggable window at 70% of the app's size:
@@ -90,14 +92,19 @@ and ANSI colours `#1a1d27 #ff2a55 #00ff9f #ffd166 #3aa8ff #ff2a9d #00f0ff
   `nn-tabs`: three 3px bars with a 2px gap, moved by `.loop("height")`, with no
   timers. **`hud.js`**, in the popups: the corner marks.
 - **`ask.js`**, in `nn-menu`, `nn-palette`, `nn-picker` and `nn-tabs`: opens
-  `nn-prompt` or `nn-confirm` from `spaces()`, then runs `tab.rename`,
-  `space.rename`, `tab.close` or `space.close`.
+  `nn-prompt` or `nn-confirm` from `spaces()` and `panes()`, then runs
+  `pane.rename`, `tab.rename`, `space.rename`, `tab.close` or `space.close`.
 - **Keys**, in a `layout:neon-noir` section of `keys.json`. `nn-tabs` handles `close_tab`, `rename_tab`
   and `rename_space` through `nextCommand()`.
 - **Section titles**: a rose number before cyan text, as in `01 // SPACES`.
-  Automatic tab numbers show as `CH.01`.
+  A tab Herdr named follows its agent's session title, as in Herdr; without
+  one, its automatic number shows as `CH.01`.
 - **Unsaved work**: each space in a repo shows `3●` for changed files, `↑?` for a
-  branch with no upstream, and Herdr's own `↑2 ↓1`.
+  branch with no upstream, and Herdr's own `↑2 ↓1`. Saving a file doesn't
+  wake Herdr's watch on the git folder, so local repos in view are checked again
+  after 30 seconds (60 on other machines), through `nn-spaces`' own queue (six
+  at a time, only while the window is in front), with
+  `git status --no-optional-locks`. A detached HEAD shows no `↑?`.
 - **Clock**: `nn-workspace-status` shows the time, refreshed every 30 seconds.
 - **System stats**, macOS only: `RAM` and `CPU` every 15 seconds from
   `memory_pressure` and `top`, and `NET` from one `ping` to `1.1.1.1`
