@@ -9,7 +9,7 @@ labels. The structure stays the same as `main`, and the popups match too.
 ![Neon Noir](preview.png)
 
 This file is the brief: enough to build Neon Noir from an empty folder. The
-files next to it are one build of it, made on Herdr app 0.1.18. If they don't
+files next to it are one build of it, made on Herdr app 0.1.21. If they don't
 work on your Herdr, build it again from here.
 
 ## What you see

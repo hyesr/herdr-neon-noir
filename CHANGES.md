@@ -1,7 +1,7 @@
 # Changes from Herdr
 
 These files are derived from Herdr app 0.1.13, were changed in November
-2026, and were brought up to Herdr app 0.1.18 on 29 November 2026. Modified
+2026, and were brought up to Herdr app 0.1.21 on 18 December 2026. Modified
 JavaScript files carry a header comment. JSON files can't hold comments, so
 this list covers them.
 
@@ -36,6 +36,26 @@ this list covers them.
 | `mods/nn-workspace-chrome` | `workspace-chrome` | Logo replaced by a text mark with a still cursor; opens the `nn-` screens |
 | `mods/nn-workspace-status` | `workspace-status` | Opens `nn-palette`; adds `NODE:LOCAL`, the `SIGNAL` meter, a clock, and on macOS `RAM`, `CPU` and `NET` |
 | `mods/nn-worktree` | `worktree` | Styling only |
+
+## Updated to Herdr 0.1.21
+
+Every clone was compared with its 0.1.21 original, then checked with
+`herdr-app check` and tried in the app. Eight originals changed since 0.1.18
+(`changes`, `files`, `menu`, `new-menu`, `workspace-chrome`,
+`workspace-status`, `worktree` and the app's `frame/palette`); the rest are
+unchanged, so only `cloned_from` moved. Fixes brought in:
+
+- Shortcut labels use Herdr's new formatter, so the same key reads the same
+  everywhere (menus, the + menu, the status line, the palette's key chips).
+- Files and Changes accept the `bare` prop (no frame, shorter header); Files
+  joins paths safely when the root ends in a slash and reads WSL folders.
+- Worktree shows the real git error instead of "not a git repository", and
+  reads its two git queries in parallel.
+- The + menu starts agents in unnamed tabs, so the tab follows the program.
+- The Settings dot in the sidebar also shows when an update is available.
+
+Not taken: Herdr 0.1.19's new `main` layout (the `sheet-*` mods, layout
+options, no status row). Neon Noir keeps its own layout and mods.
 
 ## Updated to Herdr 0.1.18
 
